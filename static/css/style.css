@@ -1,0 +1,133 @@
+body {
+font-family: Arial, sans-serif;
+background-color: #ffffff;
+}
+
+/* Navbar */
+
+.navbar-brand {
+font-size: 1.5rem;
+}
+
+.nav-link {
+font-weight: 500;
+margin-left: 10px;
+}
+
+/* Hero */
+
+.hero-section {
+background: linear-gradient(
+135deg,
+#fff5f5,
+#ffffff
+);
+}
+
+.min-vh-75 {
+min-height: 75vh;
+}
+
+/* Emergency Card */
+
+.emergency-card {
+background: #ffffff;
+border-radius: 20px;
+padding: 40px 30px;
+border: 1px solid #f1f1f1;
+}
+
+.emergency-icon {
+width: 75px;
+height: 75px;
+margin: auto;
+border-radius: 50%;
+background: #ffe5e5;
+color: #dc3545;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 32px;
+}
+
+/* Feature Cards */
+
+.feature-card {
+background: #ffffff;
+border: 1px solid #eeeeee;
+border-radius: 15px;
+padding: 30px;
+transition: 0.3s;
+}
+
+.feature-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+width: 55px;
+height: 55px;
+border-radius: 12px;
+background: #ffe5e5;
+color: #dc3545;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+}
+
+/* How It Works */
+
+.how-section {
+background: #fafafa;
+}
+
+.step-number {
+width: 65px;
+height: 65px;
+margin: auto;
+border-radius: 50%;
+background: #dc3545;
+color: #ffffff;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+font-size: 18px;
+}
+
+/* CTA */
+
+.cta-section {
+background: #dc3545;
+color: #ffffff;
+border-radius: 20px;
+padding: 60px 30px;
+}
+
+/* Buttons */
+
+.btn {
+border-radius: 8px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+
+.hero-section {
+    text-align: center;
+}
+
+.display-4 {
+    font-size: 2.5rem;
+}
+
+.hero-section .btn {
+    width: 100%;
+}
+
+
+}

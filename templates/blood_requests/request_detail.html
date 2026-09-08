@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Blood Request Details | LifeLink
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold">
+                    Blood Request Details
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Track your request and donor responses
+                </p>
+
+            </div>
+
+            <a
+                href="{% url 'my_blood_requests' %}"
+                class="btn btn-outline-secondary"
+            >
+                <i class="bi bi-arrow-left"></i>
+                Back
+            </a>
+
+        </div>
+
+
+        <!-- Request Information -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+
+                <h5 class="mb-0 fw-bold">
+                    Request Information
+                </h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <p>
+                            <strong>Blood Group:</strong>
+                            {{ blood_request.blood_group }}
+                        </p>
+
+                        <p>
+                            <strong>Units Required:</strong>
+                            {{ blood_request.units_required }}
+                        </p>
+
+                        <p>
+                            <strong>Hospital:</strong>
+                            {{ blood_request.hospital_name }}
+                        </p>
+
+                        <p>
+                            <strong>City:</strong>
+                            {{ blood_request.city }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <p>
+                            <strong>Urgency:</strong>
+                            {{ blood_request.get_urgency_display }}
+                        </p>
+
+
+                        <p>
+                            <strong>Status:</strong>
+
+                            {% if blood_request.status == 'PENDING' %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% elif blood_request.status == 'APPROVED' %}
+
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+
+                            {% elif blood_request.status == 'FULFILLED' %}
+
+                                <span class="badge bg-primary">
+                                    Fulfilled
+                                </span>
+
+                            {% elif blood_request.status == 'CANCELLED' %}
+
+                                <span class="badge bg-secondary">
+                                    Cancelled
+                                </span>
+
+                            {% endif %}
+
+                        </p>
+
+
+                        <p>
+                            <strong>Created:</strong>
+                            {{ blood_request.created_at|date:"d M Y, h:i A" }}
+                        </p>
+
+
+                        <p>
+                            <strong>Last Updated:</strong>
+                            {{ blood_request.updated_at|date:"d M Y, h:i A" }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <hr>
+
+                        <h6 class="fw-bold">
+                            Hospital Address
+                        </h6>
+
+                        <p class="text-muted">
+                            {{ blood_request.address }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <h6 class="fw-bold">
+                            Reason
+                        </h6>
+
+                        <p class="text-muted">
+                            {{ blood_request.reason }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Donor Responses -->
+
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+
+                <h5 class="mb-0 fw-bold">
+                    Donor Responses
+                </h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+                {% if donor_alerts %}
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Donor
+                                    </th>
+
+                                    <th>
+                                        Blood Group
+                                    </th>
+
+                                    <th>
+                                        City
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Responded At
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for alert in donor_alerts %}
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>
+                                                {{ alert.donor.user.get_full_name|default:alert.donor.user.username }}
+                                            </strong>
+                                        </td>
+
+
+                                        <td>
+                                            {{ alert.donor.blood_group }}
+                                        </td>
+
+
+                                        <td>
+                                            {{ alert.donor.user.city }}
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if alert.status == 'SENT' %}
+
+                                                <span class="badge bg-warning text-dark">
+                                                    Alert Sent
+                                                </span>
+
+                                            {% elif alert.status == 'ACCEPTED' %}
+
+                                                <span class="badge bg-success">
+                                                    Accepted
+                                                </span>
+
+                                            {% elif alert.status == 'DECLINED' %}
+
+                                                <span class="badge bg-danger">
+                                                    Declined
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if alert.responded_at %}
+
+                                                {{ alert.responded_at|date:"d M Y, h:i A" }}
+
+                                            {% else %}
+
+                                                <span class="text-muted">
+                                                    Waiting for response
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="text-center py-4">
+
+                        {% if blood_request.status == 'PENDING' %}
+
+                            <i class="bi bi-hourglass-split display-5 text-warning"></i>
+
+                            <h5 class="mt-3">
+                                Waiting for Approval
+                            </h5>
+
+                            <p class="text-muted">
+                                Donor alerts will be sent after your request is approved.
+                            </p>
+
+                        {% elif blood_request.status == 'APPROVED' %}
+
+                            <i class="bi bi-people display-5 text-danger"></i>
+
+                            <h5 class="mt-3">
+                                No Matching Donors Found
+                            </h5>
+
+                            <p class="text-muted">
+                                No available donor matching the blood group and city was found.
+                            </p>
+
+                        {% else %}
+
+                            <p class="text-muted">
+                                No donor responses yet.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

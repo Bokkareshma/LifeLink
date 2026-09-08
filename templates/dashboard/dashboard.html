@@ -1,0 +1,452 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard | LifeLink
+{% endblock %}
+
+{% block content %}
+{% if user.role == 'ADMIN' %}
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                LifeLink Admin Dashboard
+            </h2>
+
+            <p class="text-muted">
+                Monitor donors, blood requests and inventory.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2 class="fw-bold">
+                            {{ total_users }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Total Users
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2 class="fw-bold">
+                            {{ total_donors }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Total Donors
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2 class="fw-bold">
+                            {{ available_donors }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Available Donors
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h2 class="fw-bold">
+                            {{ pending_requests }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Pending Requests
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h4 class="fw-bold mb-4">
+                    Blood Inventory
+                </h4>
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Blood Group</th>
+                                <th>Available Units</th>
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in inventory %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        {{ item.blood_group }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ item.units_available }}
+                                </td>
+
+                                <td>
+
+                                    {% if item.units_available == 0 %}
+
+                                        <span class="badge bg-danger">
+                                            Out of Stock
+                                        </span>
+
+                                    {% elif item.units_available <= 3 %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Low Stock
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-success">
+                                            Available
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<section class="py-5">
+
+
+<div class="container">
+
+    <div class="mb-5">
+
+        <h2 class="fw-bold">
+            Welcome, {{ user.username }} 👋
+        </h2>
+
+        <p class="text-muted">
+            Manage your LifeLink account from your dashboard.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="feature-card h-100">
+
+                <div class="feature-icon">
+
+                    <i class="bi bi-person-fill"></i>
+
+                </div>
+
+                <h4 class="fw-bold mt-3">
+                    My Profile
+                </h4>
+
+                <p class="text-muted">
+                    View and update your personal information.
+                </p>
+
+                {% if user.role == 'DONOR' %}
+
+    <a
+        href="{% url 'donor_profile' %}"
+        class="btn btn-outline-danger"
+    >
+        View Profile
+    </a>
+
+{% else %}
+
+    <button class="btn btn-outline-danger">
+        View Profile
+    </button>
+
+{% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="feature-card h-100">
+
+                <div class="feature-icon">
+
+                    <i class="bi bi-droplet-fill"></i>
+
+                </div>
+
+            {% if user.role == 'PATIENT' or user.role == 'HOSPITAL' %}
+
+<div class="col-md-4">
+
+    <div class="feature-card h-100">
+
+        <div class="feature-icon">
+
+            <i class="bi bi-list-check"></i>
+
+        </div>
+
+        <h4 class="fw-bold mt-3">
+            My Requests
+        </h4>
+
+        <p class="text-muted">
+            Track the blood requests you have submitted.
+        </p>
+
+        <a
+            href="{% url 'my_blood_requests' %}"
+            class="btn btn-outline-danger"
+        >
+            View Requests
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+                {% if user.role == 'PATIENT' or user.role == 'HOSPITAL' %}
+
+<div class="col-md-4">
+
+    <div class="feature-card h-100">
+
+        <div class="feature-icon">
+
+            <i class="bi bi-search"></i>
+
+        </div>
+
+        <h4 class="fw-bold mt-3">
+            Find Blood Donors
+        </h4>
+
+        <p class="text-muted">
+            Search available donors by blood group and city.
+        </p>
+
+        <a
+            href="{% url 'donor_search' %}"
+            class="btn btn-outline-danger"
+        >
+            Find Donors
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+                <button class="btn btn-outline-danger">
+                    Explore
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="feature-card h-100">
+
+                <div class="feature-icon">
+
+                    <i class="bi bi-bell-fill"></i>
+
+                </div>
+
+                <h4 class="fw-bold mt-3">
+                    Notifications
+                </h4>
+
+                {% if user.role == 'DONOR' %}
+
+<div class="col-md-4">
+
+    <div class="feature-card h-100">
+
+        <div class="feature-icon">
+
+            <i class="bi bi-bell-fill"></i>
+
+        </div>
+
+        <h4 class="fw-bold mt-3">
+            Emergency Alerts
+        </h4>
+
+        <p class="text-muted">
+            View nearby emergency blood requests and respond quickly.
+        </p>
+
+        <a
+            href="{% url 'donor_alerts' %}"
+            class="btn btn-outline-danger"
+        >
+            View Alerts
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+                <button class="btn btn-outline-danger">
+                    Notifications
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="mt-5">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold">
+                    Account Information
+                </h5>
+
+                <hr>
+
+                <p>
+                    <strong>Username:</strong>
+                    {{ user.username }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ user.email }}
+                </p>
+
+                <p>
+                    <strong>Role:</strong>
+                    {{ user.get_role_display }}
+                </p>
+
+                <p>
+                    <strong>City:</strong>
+                    {{ user.city }}
+                </p>
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="btn btn-danger"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+{% endif %}
+{% endblock %}

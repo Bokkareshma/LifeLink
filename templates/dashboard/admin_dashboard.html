@@ -1,0 +1,494 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Admin Dashboard | LifeLink
+{% endblock %}
+
+
+{% block content %}
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="mb-5">
+
+            <h1 class="fw-bold">
+                LifeLink Admin Dashboard 🩸
+            </h1>
+
+            <p class="text-muted">
+                Monitor users, donors, blood requests and inventory.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- TOTAL USERS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-3">
+
+                            <span
+                                class="d-inline-flex align-items-center justify-content-center bg-danger-subtle rounded-3"
+                                style="width:55px;height:55px;"
+                            >
+
+                                <i class="bi bi-people-fill fs-3 text-danger"></i>
+
+                            </span>
+
+                        </div>
+
+                        <h2 class="fw-bold mb-1">
+                            {{ total_users }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Total Users
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL DONORS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-3">
+
+                            <span
+                                class="d-inline-flex align-items-center justify-content-center bg-danger-subtle rounded-3"
+                                style="width:55px;height:55px;"
+                            >
+
+                                <i class="bi bi-droplet-fill fs-3 text-danger"></i>
+
+                            </span>
+
+                        </div>
+
+                        <h2 class="fw-bold mb-1">
+                            {{ total_donors }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Total Donors
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AVAILABLE DONORS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-3">
+
+                            <span
+                                class="d-inline-flex align-items-center justify-content-center bg-success-subtle rounded-3"
+                                style="width:55px;height:55px;"
+                            >
+
+                                <i class="bi bi-person-check-fill fs-3 text-success"></i>
+
+                            </span>
+
+                        </div>
+
+                        <h2 class="fw-bold mb-1">
+                            {{ available_donors }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Available Donors
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDING REQUESTS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="mb-3">
+
+                            <span
+                                class="d-inline-flex align-items-center justify-content-center bg-warning-subtle rounded-3"
+                                style="width:55px;height:55px;"
+                            >
+
+                                <i class="bi bi-hourglass-split fs-3 text-warning"></i>
+
+                            </span>
+
+                        </div>
+
+                        <h2 class="fw-bold mb-1">
+                            {{ pending_requests }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Pending Requests
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECOND ROW -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- EMERGENCY -->
+
+            <div class="col-md-6">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-center">
+
+                            <div
+                                class="d-flex align-items-center justify-content-center bg-danger-subtle rounded-3 me-3"
+                                style="width:60px;height:60px;"
+                            >
+
+                                <i class="bi bi-exclamation-triangle-fill fs-3 text-danger"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="fw-bold mb-0">
+                                    {{ emergency_requests }}
+                                </h2>
+
+                                <p class="text-muted mb-0">
+                                    Emergency Requests
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCEPTED -->
+
+            <div class="col-md-6">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-center">
+
+                            <div
+                                class="d-flex align-items-center justify-content-center bg-success-subtle rounded-3 me-3"
+                                style="width:60px;height:60px;"
+                            >
+
+                                <i class="bi bi-check-circle-fill fs-3 text-success"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="fw-bold mb-0">
+                                    {{ accepted_alerts }}
+                                </h2>
+
+                                <p class="text-muted mb-0">
+                                    Accepted Donor Alerts
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BLOOD INVENTORY -->
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+
+                        <h3 class="fw-bold mb-1">
+                            Blood Inventory
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Current available blood units
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="/admin/inventory/bloodinventory/"
+                        class="btn btn-outline-danger"
+                    >
+                        Manage Inventory
+                    </a>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Blood Group</th>
+
+                                <th>Available Units</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for item in inventory %}
+
+                            <tr>
+
+                                <td>
+
+                                    <span class="fw-bold">
+                                        {{ item.blood_group }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="fw-bold">
+                                        {{ item.units_available }}
+                                    </span>
+
+                                    units
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if item.units_available == 0 %}
+
+                                        <span class="badge bg-danger">
+                                            Out of Stock
+                                        </span>
+
+                                    {% elif item.units_available <= 3 %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Low Stock
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-success">
+                                            Available
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="3"
+                                    class="text-center text-muted py-4"
+                                >
+                                    No blood inventory records found.
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN ACTIONS -->
+
+        <div class="row g-4 mt-4">
+
+
+            <div class="col-md-4">
+
+                <a
+                    href="/admin/accounts/user/"
+                    class="text-decoration-none"
+                >
+
+                    <div class="card border-0 shadow-sm h-100">
+
+                        <div class="card-body p-4">
+
+                            <i class="bi bi-people-fill fs-1 text-danger"></i>
+
+                            <h4 class="fw-bold mt-3 text-dark">
+                                Manage Users
+                            </h4>
+
+                            <p class="text-muted mb-0">
+                                View and manage registered users.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <a
+                    href="/admin/blood_requests/bloodrequest/"
+                    class="text-decoration-none"
+                >
+
+                    <div class="card border-0 shadow-sm h-100">
+
+                        <div class="card-body p-4">
+
+                            <i class="bi bi-clipboard2-pulse-fill fs-1 text-danger"></i>
+
+                            <h4 class="fw-bold mt-3 text-dark">
+                                Blood Requests
+                            </h4>
+
+                            <p class="text-muted mb-0">
+                                Review and update blood requests.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <a
+                    href="/admin/donors/donorprofile/"
+                    class="text-decoration-none"
+                >
+
+                    <div class="card border-0 shadow-sm h-100">
+
+                        <div class="card-body p-4">
+
+                            <i class="bi bi-droplet-fill fs-1 text-danger"></i>
+
+                            <h4 class="fw-bold mt-3 text-dark">
+                                Manage Donors
+                            </h4>
+
+                            <p class="text-muted mb-0">
+                                View donor profiles and availability.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from .models import User
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+    (
+        'LifeLink Information',
+        {
+            'fields': (
+                'role',
+                'phone',
+                'city',
+            )
+        }
+    ),
+)
+
+add_fieldsets = UserAdmin.add_fieldsets + (
+    (
+        'LifeLink Information',
+        {
+            'fields': (
+                'email',
+                'role',
+                'phone',
+                'city',
+            )
+        }
+    ),
+)
+
