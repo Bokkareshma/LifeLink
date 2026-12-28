@@ -100,13 +100,13 @@ http://127.0.0.1:8000/
 ![Login Page](screenshots/login.png)
 
 ### Registration Page
-![Registration Page](screenshots/register.png (2)/register.png (3))
+![Registration Page](screenshots/register(2).png/register(3).png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png/dashboard.png (2)/dashboard.png (3))
+![Dashboard](screenshots/dashboard.png/dashboard(2).png/dashboard(3).png)
 
 ### Donor Management
-![Donor Management](screenshots/donors.png/donor.png (2)/donor-dashboard.png/donor-dashboard.png (2))
+![Donor Management](screenshots/donors.png/donor(2).png/donor-dashboard.png/donor-dashboard(2).png)
 
 
 
