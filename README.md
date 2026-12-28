@@ -112,7 +112,7 @@ http://127.0.0.1:8000/
 ![Dashboard 3](dashboard(3).png)
 
 ### Donor Management
-![Donor Management 1](donors.png)
+![Donor Management 1](donor.png)
 ![Donor Management 2](donor(2).png)
 ![Donor Dashboard 1](donor-dashboard.png)
 ![Donor Dashboard 2](donor-dashboard(2).png)
