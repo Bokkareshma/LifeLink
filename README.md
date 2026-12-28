@@ -94,20 +94,28 @@ http://127.0.0.1:8000/
 ## Screenshots
 
 ### Home Page
-![Home Page](home.png/homes.png/homee.png/homme.png)
+![Home Page 1](home.png)
+![Home Page 2](homes.png)
+![Home Page 3](homee.png)
+![Home Page 4](homme.png)
 
 ### Login Page
 ![Login Page](login.png)
 
 ### Registration Page
-![Registration Page](register(2).png/register(3).png)
+![Registration Page 1](register(2).png)
+![Registration Page 2](register(3).png)
 
 ### Dashboard
-![Dashboard](dashboard.png/dashboard(2).png/dashboard(3).png)
+![Dashboard 1](dashboard.png)
+![Dashboard 2](dashboard(2).png)
+![Dashboard 3](dashboard(3).png)
 
 ### Donor Management
-![Donor Management](donors.png/donor(2).png/donor-dashboard.png/donor-dashboard(2).png)
-
+![Donor Management 1](donors.png)
+![Donor Management 2](donor(2).png)
+![Donor Dashboard 1](donor-dashboard.png)
+![Donor Dashboard 2](donor-dashboard(2).png)
 
 
 ## Future Enhancements
