@@ -94,19 +94,19 @@ http://127.0.0.1:8000/
 ## Screenshots
 
 ### Home Page
-![Home Page](screenshots/home.png/homes.png/homee.png/homme.png)
+![Home Page](home.png/homes.png/homee.png/homme.png)
 
 ### Login Page
-![Login Page](screenshots/login.png)
+![Login Page](login.png)
 
 ### Registration Page
-![Registration Page](screenshots/register(2).png/register(3).png)
+![Registration Page](register(2).png/register(3).png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png/dashboard(2).png/dashboard(3).png)
+![Dashboard](dashboard.png/dashboard(2).png/dashboard(3).png)
 
 ### Donor Management
-![Donor Management](screenshots/donors.png/donor(2).png/donor-dashboard.png/donor-dashboard(2).png)
+![Donor Management](donors.png/donor(2).png/donor-dashboard.png/donor-dashboard(2).png)
 
 
 
