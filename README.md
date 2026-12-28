@@ -13,7 +13,7 @@ The project aims to make blood donation-related information easier to manage thr
 - HTML
 - CSS
 - JavaScript
-- SQLite / [Your database]
+- SQLite
 
 ## Main Modules
 
