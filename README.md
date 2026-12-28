@@ -93,7 +93,22 @@ http://127.0.0.1:8000/
 
 ## Screenshots
 
-Screenshots of the application will be added here.
+### Home Page
+![Home Page](screenshots/home.png/homes.png/homee.png/homme.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Registration Page
+![Registration Page](screenshots/register.png (2)/register.png (3))
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png/dashboard.png (2)/dashboard.png (3))
+
+### Donor Management
+![Donor Management](screenshots/donors.png/donor.png (2)/donor-dashboard.png/donor-dashboard.png (2))
+
+
 
 ## Future Enhancements
 
